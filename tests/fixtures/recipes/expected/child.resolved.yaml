@@ -1,0 +1,79 @@
+# Resolved recipe child (chain: fixture-base -> parent -> child)
+# recipe_hash: 5f6b570b8c15eb771fe27dbd4f525f061cd7665e69318bee8512f44ae1f006c0 is the sha256 of the YAML below these comment lines
+adversary:
+  budget:
+    inputs: 64
+  kind: fuzzer
+agents:
+  fixer:
+    model: same_as_generator
+  generator:
+    model: fixture-model
+arms:
+- fixture-arm
+bench:
+  split: eval
+  suite: fixture-suite
+context: []
+directions:
+- source: omp
+  target: cuda
+executor:
+  kind: native
+faithful: false
+fixes:
+  baseline_both: true
+  execution_gate: true
+  fence_tag: true
+  parsed_diagnostics: true
+  prompt_newlines: true
+  prompt_spaces: true
+judges:
+  efficiency:
+    mode: predict
+    model: judge-model
+    rubric: efficiency-v1
+    use: metric
+  equivalence:
+    model: judge-model
+    rubric: equivalence-v1
+    use: screen
+llm:
+  sampling:
+    max_tokens: 2048
+    temperature: 0.2
+    top_p: 0.95
+loop:
+  max_corrections: 3
+metrics:
+- correct
+- first_try
+model:
+  backend: mock_llm
+  id: fixture-model
+oracle:
+  kind: stdout_mask
+  passfail: false
+profiler:
+  interval_ms: 10
+  kind: timer
+project: child
+prompts: fixture-prompts
+report:
+  parquet: true
+  trial_md: true
+runs_root: fixture-runs
+sandbox:
+  mem_gb: 32
+  network: false
+  wall_s: 120
+score: eval_metrics
+stages:
+- generate
+- compile_loop
+- run_loop
+toolchain:
+  cuda: fake_cc
+  omp: fake_cxx
+trials:
+  n: 2
