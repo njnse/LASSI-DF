@@ -1,0 +1,31 @@
+# The ask-model adversary against the seeded set, on a scripted model: its replies come from a recording.
+# Everything runs offline: one replay backend replays the seeded candidates, another the adversary model.
+extends: base  # projects/base.yaml: sampling, runs root, sandbox, and report choices
+faithful: false  # a class exercise; nothing here reproduces an upstream run
+model:
+  backend: replay  # replays the seeded candidates in trial order (lassi.llm.replay)
+  id: adv-seeded-replay  # a label for the trial records; no model is served or loaded
+  recording: tests/fixtures/adversary/seeded/seeded.json
+llm:
+  sampling:
+    max_tokens: 4096  # the runner never picks max_tokens; the replay ignores it
+loop:
+  max_corrections: 0  # no correction, so each trial takes one completion and the recording stays aligned
+bench:
+  suite: adv-seeded-v0  # assets/bench/adv-seeded-v0.yaml: six items, each with seeded buggy candidates
+  split: unassigned
+directions: [{source: cpp, target: cpp}]
+prompts: p0-smoke
+toolchain:
+  cpp: gcc-native  # the pinned host g++ (toolchains/gcc.pin)
+stages: [baseline, generate, compile_loop, run_loop, oracle, adversary]  # the adversary runs after the oracle
+executor: {kind: native}  # every program runs in the sandbox on the host CPU
+oracle: {kind: binary_io, metric: max_abs, threshold: 0.001}
+adversary:
+  kind: ask-model  # the LLM agent
+  budget: {inputs: 8}  # at most 8 input sets per trial
+  backend: replay  # the adversary's own model: scripted replies, no model served
+  model: scripted-adversary  # a label for the records
+  recording: tests/fixtures/ask-model/replies.json  # the scripted replies, under tests/fixtures/
+  sampling: {temperature: 0.0, top_p: 1.0, max_tokens: 2048}  # sent with every call; a replay ignores them
+trials: {n: 2}  # two seeded candidates per item: 12 trials

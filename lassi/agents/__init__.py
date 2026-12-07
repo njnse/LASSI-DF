@@ -20,4 +20,17 @@ declarative form.
 from lassi.agents.fuzzer import Fuzzer, draw_seed, fresh_draw
 from lassi.agents.llm import LLMAdversary, ReplyError, parse_reply, render_messages
 
-__all__ = ["Fuzzer", "LLMAdversary", "ReplyError", "draw_seed", "fresh_draw", "parse_reply", "render_messages"]
+__all__ = [
+    "AskModel",
+    "SortedDraws",
+    "Fuzzer",
+    "LLMAdversary",
+    "ReplyError",
+    "draw_seed",
+    "fresh_draw",
+    "parse_reply",
+    "render_messages",
+]
+
+from lassi.agents.ask_model import AskModel
+from lassi.agents.sorted_draws import SortedDraws

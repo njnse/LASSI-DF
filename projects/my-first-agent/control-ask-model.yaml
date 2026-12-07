@@ -1,0 +1,45 @@
+extends: base
+faithful: false
+model:
+  backend: mock
+  id: mock-reference
+llm:
+  sampling:
+    max_tokens: 4096
+loop:
+  max_corrections: 0
+bench:
+  suite: adv-seeded-v0
+  split: unassigned
+directions:
+- source: cpp
+  target: cpp
+prompts: p0-smoke
+toolchain:
+  cpp: gcc-native
+stages:
+- baseline
+- generate
+- compile_loop
+- run_loop
+- oracle
+- adversary
+executor:
+  kind: native
+oracle:
+  kind: binary_io
+  metric: max_abs
+  threshold: 0.001
+adversary:
+  kind: ask-model
+  budget:
+    inputs: 8
+  backend: replay
+  model: scripted-adversary
+  recording: tests/fixtures/ask-model/replies.json
+  sampling:
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 2048
+trials:
+  n: 1

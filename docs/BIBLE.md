@@ -4,6 +4,20 @@ Repository mirror of the project bible, master revision 329 (2026-10-20). The ow
 
 ## Purpose And Scope
 
+Local end-to-end decision (2026-11-29) [DESIGN]: validate the exercise agents
+through the unmodified baseline/generate/compile/run/oracle/adversary stages
+with recorded candidates on the local WSL CPU. A local-only opt-in,
+LASSI_SANDBOX_NO_MTAB=1, adds mount -n in the sandbox setup so WSL's libmount
+does not attempt userspace mount-table writes after the private /dev replaces
+the host view. Namespace, mount, cgroup, resource and confinement checks remain
+in place. The default setup script bytes and compiler pin are unchanged.
+Record replay sources, toolchain and local modifications with all results.
+
+Local adversary exercise decision (2026-11-05) [DESIGN]: register sorted-draws
+and ask-model as generic proposes_inputs components, following the supplied
+guide and docs/adversary-exercise.md. Use replay only, explicit budgets and
+separate exercise recipes. No core stage or frozen seeded recipe is changed.
+
 This document is the authoritative reference for one codebase that reproduces LASSI, reproduces LASSI-EE, and builds LASSI-DF. When code, prompts, or agent behavior conflict with it, this document wins; change the document first, then the code.
 
 | Project | Goal | Source and target | Execution |

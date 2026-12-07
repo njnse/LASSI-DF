@@ -2815,6 +2815,19 @@ def test_setup_script_is_unchanged_for_runs_without_devices(sandbox: ModuleType)
     assert len(script) == SETUP_SCRIPT_LENGTH
 
 
+def test_wsl_mount_compatibility_is_opt_in(sandbox: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    spec = sandbox.SandboxSpec(workdir=Path('/work/trial'), hidden_roots=(Path('/private'),))
+    monkeypatch.delenv('LASSI_SANDBOX_NO_MTAB', raising=False)
+    original = sandbox.sandbox_command(spec, ['/usr/bin/true'], ONE_SECOND)
+    monkeypatch.setenv('LASSI_SANDBOX_NO_MTAB', '1')
+    adapted = sandbox.sandbox_command(spec, ['/usr/bin/true'], ONE_SECOND)
+    script_index = original.index('-c') + 1
+    expected = re.sub(r'(?m)^(\s*)mount ', r'\1mount -n ', original[script_index])
+    assert adapted[script_index] == expected
+    adapted[script_index] = original[script_index]
+    assert adapted == original
+
+
 def test_the_device_script_is_the_setup_script_with_two_device_steps(sandbox: ModuleType) -> None:
     script = device_script(sandbox)
     nodes_step = device_attribute(sandbox, "DEVICE_NODES_STEP")

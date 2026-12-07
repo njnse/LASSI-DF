@@ -1309,6 +1309,10 @@ def sandbox_command(spec: SandboxSpec, argv: Sequence[str], limits: Limits) -> l
     layout += [str(cpu), str(wall), str(KILL_AFTER_S)]
     if spec.environment is not None:
         layout += [ENVIRONMENT_MARKER, *(f"{name}={spec.environment[name]}" for name in sorted(spec.environment))]
+    # WSL may reject libmount bookkeeping after /dev is replaced.
+    # This opt-in suppresses userspace mount-table writes, retaining every mount.
+    if os.environ.get("LASSI_SANDBOX_NO_MTAB") == "1":
+        script = re.sub(r"(?m)^(\s*)mount ", r"\1mount -n ", script)
     setup = ["sh", "-c", script, "sh", *layout]
     return ["prlimit", "--core=1", "--", *environment, *scope, *namespaces, *setup, *argv]
 
