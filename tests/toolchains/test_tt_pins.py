@@ -31,7 +31,6 @@ writes nothing; the stop line values other than 145 are SYNTHETIC.
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import re
 import shutil
@@ -1175,8 +1174,10 @@ def test_header_says_how_the_script_runs_on_each_host(name: str) -> None:
     # The workstation runs it under the host profile through the long-job runner; build-host through rx, with the two
     # values on the command line.
     head = header(script_text(name))
-    needed = ("tools/local/host-profile.sh", "tools/local/longjob.py", "tools/rx.py", "build-host", "LASSI_ALLOWED_ROOT",
-              "LASSI_STOP_GIB")
+    needed = (
+        "tools/local/host-profile.sh", "tools/local/longjob.py", "tools/rx.py", "build-host",
+        "LASSI_ALLOWED_ROOT", "LASSI_STOP_GIB",
+    )
     assert not [word for word in needed if word not in head], head
 
 

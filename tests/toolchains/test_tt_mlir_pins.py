@@ -81,7 +81,6 @@ figures are the spike's PROJECTED upper ends.
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import re
 import shutil
@@ -748,7 +747,7 @@ def says_where_the_values_come_from(stderr: str) -> None:
 def test_script_keeps_and_refuses_with_build_hosts_values_as_before(
     tmp_path: Path, changed: dict[str, str], kept: bool
 ) -> None:
-    """With build-host's root and 145 on its command line, the roots and HOME the literal root kept are kept, no more."""
+    """With build-host's root and 145 on the command line, only roots and HOME within the literal root are kept."""
     result, calls, _ = run_script(tmp_path, {**BUILD_HOST, **changed})
     if kept:
         accepted(result, calls)
@@ -770,7 +769,7 @@ def test_script_keeps_and_refuses_with_build_hosts_values_as_before(
     ids=["inside", "build-hosts-root", "sibling", "home-on-build-hosts-root"],
 )
 def test_script_takes_another_allowed_root_and_stop_line(tmp_path: Path, changed: dict[str, str], kept: bool) -> None:
-    """A host profile's root and stop line work as build-host's do; build-host's root is then outside the allowed one."""
+    """A host profile's root and stop line work as on build-host, whose root is then outside the allowed one."""
     result, calls, pwd = run_script(tmp_path, {**LOCAL, **changed})
     if kept:
         accepted(result, calls)
@@ -847,8 +846,10 @@ def header(text: str) -> str:
 def test_header_says_how_the_script_runs_on_each_host() -> None:
     """On the workstation it runs under the host profile through the long-job runner; on build-host through rx."""
     head = header(script_text())
-    needed = ("tools/local/host-profile.sh", "tools/local/longjob.py", "tools/rx.py", "build-host", "LASSI_ALLOWED_ROOT",
-              "LASSI_STOP_GIB")
+    needed = (
+        "tools/local/host-profile.sh", "tools/local/longjob.py", "tools/rx.py", "build-host",
+        "LASSI_ALLOWED_ROOT", "LASSI_STOP_GIB",
+    )
     assert not [word for word in needed if word not in head], head
 
 

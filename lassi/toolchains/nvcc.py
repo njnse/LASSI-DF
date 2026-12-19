@@ -65,8 +65,8 @@ _PTXAS = re.compile(r"ptxas\s+(?P<severity>error|warning|fatal)\s*:\s*(?P<messag
 
 # ptxas with a place in the PTX it reads: "ptxas <PTX file>, line <line>; <severity> : <message>", with varying
 # spacing before the ":", for example (fixture nvcc_ptxas_inline_asm, from inline PTX asm with an unknown modifier,
-# in the clean capture rx 20260923-211958-workstation-p0-core-d221; the workdir shortened with "...")
-#   ptxas /path/to/scratch/.../@lassi-tmp/tmpxft_00000002_00000000-6_main.ptx, line 28; error   : Unknown modifier '.bogus'
+# in clean capture rx 20260923-211958-workstation-p0-core-d221; the workdir and filename shortened with "...")
+#   ptxas /path/to/scratch/.../@lassi-tmp/tmpxft_...-6_main.ptx, line 28; error   : Unknown modifier '.bogus'
 #   ptxas fatal   : Ptx assembly aborted due to errors
 # The PTX file is the one nvcc wrote in the compile's private TMPDIR (@lassi-tmp), and its line counts in that PTX;
 # nvcc never gets a .ptx source, so neither indexes a built file. File and line are None, and the message keeps
