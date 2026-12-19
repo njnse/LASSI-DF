@@ -49,3 +49,13 @@ be new. The control-sorted-draws.yaml and control-ask-model.yaml recipes use
 correct reference code as the candidate for false-positive checks.
 Planner remains a separate context-stage task; these changes implement the
 adversary component pattern only.
+
+## HeCBench matrix rotation
+
+The registered `sorted-draws` agent was connected to an archived Qwen3-Coder
+CUDA-to-OpenMP translation of the HeCBench matrix-rotate case. The binary I/O
+adapter exercised 32 additional inputs after the original stdout check and a
+fresh binary baseline passed. The archived candidate matched the reference on
+all 32 inputs. A seeded fault control differed on 14 of the same inputs.
+
+See [the HeCBench integration results and reproduction instructions](docs/hecbench-adversary-results.md).

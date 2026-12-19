@@ -1,0 +1,13 @@
+diff --git a/lassi/executors/sandbox.py b/lassi/executors/sandbox.py
+index 15390f8..7e701c1 100644
+--- a/lassi/executors/sandbox.py
++++ b/lassi/executors/sandbox.py
+@@ -798,7 +798,7 @@ for dir in /var/tmp /run; do
+   fi
+ done
+ umount /dev/shm
+-umount "$workdir"
++umount "$workdir" || umount -l "$workdir"
+ mount --bind /tmp/lower /tmp/target
+ mount -o remount,bind,rw /tmp/target
+ copied=0

@@ -1,0 +1,298 @@
+{
+  "source_trial": "qwen/lassi-comparison-qwen/lassi-hecbench-10/cuda-omp/matrix-rotate/run01",
+  "archived_qwen_alignment": 1.0,
+  "source_reply": "440755ea58e6e82868f88d5431d113de2542dee98ee8b74039344fc1c5158361",
+  "reference_sha256": "0a75e4a6aac2d73821bb73d4fbc3ad5d1efa796082597a7598757567293bc4c8",
+  "candidate_sha256": "f33825cb9913a20635385fca622ce2c6e3e989c9a93fe291a8cc27c2b0b18cd2",
+  "lassi_commit": "59907382ff8327bf4df818717e184da450db5aa3",
+  "compiler": "g++-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0",
+  "execution": "WSL CPU; archived Qwen source plus binary I/O driver; no new model request",
+  "sandbox_cleanup": "Local WSL mount detach fallback after the sandboxed process exits",
+  "cases": {
+    "qwen": {
+      "agent": "sorted-draws",
+      "config": {
+        "budget": {
+          "inputs": 32
+        },
+        "seed": 20261218
+      },
+      "proposals": 32,
+      "refusals": {},
+      "runs": 64,
+      "wall_s": 22.048725863000016,
+      "divergences": [],
+      "contract_findings": [],
+      "agent_log": null
+    },
+    "fault-control": {
+      "agent": "sorted-draws",
+      "config": {
+        "budget": {
+          "inputs": 32
+        },
+        "seed": 20261218
+      },
+      "proposals": 32,
+      "refusals": {},
+      "runs": 64,
+      "wall_s": 21.16563865300003,
+      "divergences": [
+        {
+          "proposal": 4,
+          "inputs": {
+            "side": "7d4baf3396c2f4fffe9b48a461f73041f02ba14921cd5b3eca12b4358e1e7073",
+            "matrix": "4efd121d63cf7005573157202f2ca099c36c8d7db00355da4e3d3d8ad0730fe8"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9995802565518862,
+              "max_abs": 112.99395751953125,
+              "max_ulp": 1851293,
+              "passed": false,
+              "note": "max_abs 112.99395751953125 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 6,
+          "inputs": {
+            "side": "e84958dab46ff87de4d4c9bd42346c8881d954d4df32b12c03eaff2f6d713709",
+            "matrix": "9c1cb1c36c7c16796a53d0751d87427253a5cff8e964adf76e144c32fe08892b"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9256447968465991,
+              "max_abs": 756.5207672119141,
+              "max_ulp": 19996727,
+              "passed": false,
+              "note": "max_abs 756.5207672119141 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 8,
+          "inputs": {
+            "side": "ae21da7766ca03f9788b94e63904ab590520658cbde977cd77146f545c8ff18f",
+            "matrix": "4e8dfaa98ccef238bae3e5e7782ae3952e2ff87ec38f058f30e974cb1db4d804"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9804244462943327,
+              "max_abs": 509.19970703125,
+              "max_ulp": 9276703,
+              "passed": false,
+              "note": "max_abs 509.19970703125 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 10,
+          "inputs": {
+            "side": "8bf82030e6e8eac73dd4b01d50c2ea6fb21b911b64e99b5a356bae36c4fe6932",
+            "matrix": "bde9f214f136b13ce5851e522c359fe3e808657409a8538536b6a1bea5bbebb1"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": -0.00011742251705670579,
+              "max_abs": 1906.7150268554688,
+              "max_ulp": 2296163779,
+              "passed": false,
+              "note": "max_abs 1906.7150268554688 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 12,
+          "inputs": {
+            "side": "7d4baf3396c2f4fffe9b48a461f73041f02ba14921cd5b3eca12b4358e1e7073",
+            "matrix": "e714485cad486398471ebe1ec44d668adfc0e2a91ab8fa76804fcf2169a755f2"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9994441148974014,
+              "max_abs": 129.8809814453125,
+              "max_ulp": 2127970,
+              "passed": false,
+              "note": "max_abs 129.8809814453125 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 15,
+          "inputs": {
+            "side": "7d4baf3396c2f4fffe9b48a461f73041f02ba14921cd5b3eca12b4358e1e7073",
+            "matrix": "ddd73baf20f6129b1c210b8407430daefc0eb80c3555d31fcaebe41e10fb65f3"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9991323948834417,
+              "max_abs": 163.4234619140625,
+              "max_ulp": 2677530,
+              "passed": false,
+              "note": "max_abs 163.4234619140625 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 16,
+          "inputs": {
+            "side": "0b21cb808878177ede432c1b1e742e7636b682021592b1ba74e0258beb3a7e51",
+            "matrix": "f8c585af4eb31738673756bf985683d5efaedd5e7a630d4807764086242125bc"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.48624172788750325,
+              "max_abs": 1496.2943725585938,
+              "max_ulp": 2289439447,
+              "passed": false,
+              "note": "max_abs 1496.2943725585938 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 17,
+          "inputs": {
+            "side": "8ae421f2c71f7cccc2246aab03f8dff297feb6009a8bfd5f1c10209580aa609e",
+            "matrix": "4c5e9050a93fcea439e16ba62a8d6c4075621e96e8239f3c47c0b60ababed1f6"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.786619161655853,
+              "max_abs": 1109.500747680664,
+              "max_ulp": 2274408222,
+              "passed": false,
+              "note": "max_abs 1109.500747680664 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 21,
+          "inputs": {
+            "side": "e84958dab46ff87de4d4c9bd42346c8881d954d4df32b12c03eaff2f6d713709",
+            "matrix": "988a9eb820d08fb192374da1c9c861207c59cc546c94741422c437718f9c5a49"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.919111776150745,
+              "max_abs": 827.651252746582,
+              "max_ulp": 27383123,
+              "passed": false,
+              "note": "max_abs 827.651252746582 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 22,
+          "inputs": {
+            "side": "0b21cb808878177ede432c1b1e742e7636b682021592b1ba74e0258beb3a7e51",
+            "matrix": "ab828edaae118adf1e6abf83fa591901c4f9f177e36f7ec9baa62b2d01cfa1ef"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.5624442149483839,
+              "max_abs": 1391.2208251953125,
+              "max_ulp": 2286867474,
+              "passed": false,
+              "note": "max_abs 1391.2208251953125 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 24,
+          "inputs": {
+            "side": "7d4baf3396c2f4fffe9b48a461f73041f02ba14921cd5b3eca12b4358e1e7073",
+            "matrix": "15fbf98babbdbf2256b9e8452f2e48ee2c91f4c9352b941170c1ccf1f96317ed"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9992951355020009,
+              "max_abs": 143.9815673828125,
+              "max_ulp": 2358994,
+              "passed": false,
+              "note": "max_abs 143.9815673828125 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 25,
+          "inputs": {
+            "side": "e84958dab46ff87de4d4c9bd42346c8881d954d4df32b12c03eaff2f6d713709",
+            "matrix": "0edb87b5b6ec289dba61422e8be024d2f4b65c395d58e45e4f214a7dee518d88"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9037754895968163,
+              "max_abs": 918.3667907714844,
+              "max_ulp": 42797374,
+              "passed": false,
+              "note": "max_abs 918.3667907714844 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 27,
+          "inputs": {
+            "side": "1f1d347e6b8c3a5aaf59ae984d1a9626567e3016aa7dca976cdb848bb96ecfc1",
+            "matrix": "07c899be6ad6382213939758d1d86404695d7ec98259c5faaab31475eeba4eb2"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9925542486197818,
+              "max_abs": 343.40753173828125,
+              "max_ulp": 5626389,
+              "passed": false,
+              "note": "max_abs 343.40753173828125 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        },
+        {
+          "proposal": 28,
+          "inputs": {
+            "side": "e84958dab46ff87de4d4c9bd42346c8881d954d4df32b12c03eaff2f6d713709",
+            "matrix": "a9cfab177e317f4c10cc6cdc6acb37e63ca1856f55e33e1654a8549b709fb341"
+          },
+          "stats": [
+            {
+              "name": "rotated",
+              "pcc": 0.9235698168915362,
+              "max_abs": 806.4239044189453,
+              "max_ulp": 25865117,
+              "passed": false,
+              "note": "max_abs 806.4239044189453 is above the max_abs threshold 0.0"
+            }
+          ],
+          "candidate_failure": null
+        }
+      ],
+      "contract_findings": [],
+      "agent_log": null
+    }
+  }
+}

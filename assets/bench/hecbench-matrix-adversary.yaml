@@ -1,0 +1,40 @@
+suite: hecbench-matrix-adversary
+items:
+  matrix-rotate:
+    split: unassigned
+    seed: 101
+    inputs:
+    - name: side
+      dtype: i32
+      shape:
+      - 1
+      dist: integers
+      lo: 8
+      hi: 9
+    - name: matrix
+      dtype: f32
+      shape:
+      - 289
+      dist: uniform
+      lo: -1
+      hi: 1
+    outputs:
+    - rotated
+    tolerance:
+      metric: max_abs
+      threshold: 0
+    contract:
+    - name: side
+      dtype: i32
+      lo: 1
+      hi: 18
+    - name: matrix
+      dtype: f32
+      lo: -1000
+      hi: 1000
+    languages:
+      cpp:
+        dir: assets/bench/hecbench-matrix-adversary/matrix-rotate/cpp
+        tracked: true
+        files:
+        - main.cpp
